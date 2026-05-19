@@ -122,3 +122,4 @@ LOGIN_REDIRECT_URL = 'home'
 
 # Redirección de autenticación segura
 LOGIN_REDIRECT_URL = 'home'
+# Actualizacion de la tarea el 19 de Mayo
