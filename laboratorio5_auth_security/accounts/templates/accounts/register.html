@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register | CyberLab</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#cdd6f4;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+.card{background:#1e1e2e;padding:35px;border-radius:10px;width:390px;border:1px solid #45475a}
+h1{color:#89b4fa;text-align:center}
+input,select{width:100%;padding:10px;margin:6px 0 14px;background:#11111b;color:#cdd6f4;border:1px solid #45475a;border-radius:5px}
+button{width:100%;padding:10px;background:#89b4fa;color:#11111b;border:0;border-radius:5px;font-weight:bold}
+a{color:#89b4fa;font-weight:bold;text-decoration:none}
+.errorlist{color:#f38ba8}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>📝 Create Account</h1>
+<form method="POST">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="{% url 'accounts:login' %}">Login</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard | CyberLab</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#cdd6f4;margin:0;padding:30px}
+.container{max-width:900px;margin:auto}
+.card{background:#1e1e2e;border:1px solid #45475a;border-radius:10px;padding:25px;margin-bottom:20px}
+h1,h2{color:#89b4fa}
+a{color:#89b4fa;font-weight:bold;text-decoration:none}
+.incident{background:#11111b;border-left:4px solid #89b4fa;padding:12px;margin:10px 0;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h1>👤 My Dashboard</h1>
+<p><strong>User:</strong> {{ request.user.username }}</p>
+<p><strong>Role:</strong> {{ profile.role }}</p>
+<a href="{% url 'incidents:home' %}">⬅ Back to Incidents</a>
+</div>
+<div class="card">
+<h2>My Reported Incidents</h2>
+{% for incident in incidents %}
+<div class="incident">
+<h3>{{ incident.title }}</h3>
+<p>{{ incident.description }}</p>
+<p><strong>Severity:</strong> {{ incident.severity }}</p>
+</div>
+{% empty %}
+<p>No incidents reported yet.</p>
+{% endfor %}
+</div>
+</div>
+</body>
+</html>

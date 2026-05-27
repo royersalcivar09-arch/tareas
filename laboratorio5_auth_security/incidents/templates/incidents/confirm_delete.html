@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Delete Incident | CyberLab</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#cdd6f4;margin:0;padding:30px}
+.card{max-width:650px;margin:auto;background:#1e1e2e;border:1px solid #45475a;border-radius:10px;padding:30px}
+h1{color:#f38ba8}
+button{background:#f38ba8;color:#11111b;border:0;border-radius:5px;padding:10px 20px;font-weight:bold}
+a{color:#89b4fa;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Delete Incident</h1>
+<p>Are you sure you want to delete <strong>{{ incident.title }}</strong>?</p>
+<form method="POST">
+{% csrf_token %}
+<button type="submit">Confirm Delete</button>
+</form>
+<p><a href="{% url 'incidents:home' %}">⬅ Cancel</a></p>
+</div>
+</body>
+</html>

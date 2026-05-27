@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Incidents | CyberLab</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#cdd6f4;margin:0;padding:30px}
+.container{max-width:950px;margin:auto}
+nav,.card{background:#1e1e2e;border:1px solid #45475a;border-radius:10px;padding:18px;margin-bottom:18px}
+h1,h2,h3{color:#89b4fa}
+a{color:#89b4fa;font-weight:bold;text-decoration:none;margin-right:10px}
+button{background:#89b4fa;color:#11111b;border:0;border-radius:5px;padding:8px 14px;font-weight:bold}
+.badge{color:#f9e2af;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+👤 Logged in as: <strong>{{ request.user.username }}</strong>
+<a href="{% url 'accounts:dashboard' %}">My Dashboard</a>
+<a href="{% url 'incidents:create' %}">New Incident</a>
+<form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;">
+{% csrf_token %}
+<button type="submit">Logout</button>
+</form>
+</nav>
+
+<h1>🔐 Cyber Incident Tracker</h1>
+
+{% for incident in incidents %}
+<div class="card">
+<h3>{{ incident.title }}</h3>
+<p>{{ incident.description }}</p>
+<p><strong>Severity:</strong> <span class="badge">{{ incident.severity }}</span></p>
+<p><strong>Reported by:</strong> {{ incident.reported_by }}</p>
+<a href="{% url 'incidents:detail' incident.pk %}">View</a>
+{% if request.user.userprofile.is_admin %}
+<a href="{% url 'incidents:update' incident.pk %}">Edit</a>
+<a href="{% url 'incidents:delete' incident.pk %}">Delete</a>
+{% endif %}
+</div>
+{% empty %}
+<div class="card"><p>No incidents reported yet.</p></div>
+{% endfor %}
+</div>
+</body>
+</html>

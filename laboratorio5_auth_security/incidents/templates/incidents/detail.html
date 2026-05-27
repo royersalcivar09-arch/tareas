@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Incident Detail | CyberLab</title>
+<style>
+body{font-family:Arial;background:#0f0f1a;color:#cdd6f4;margin:0;padding:30px}
+.card{max-width:800px;margin:auto;background:#1e1e2e;border:1px solid #45475a;border-radius:10px;padding:30px}
+h1{color:#89b4fa}
+a{color:#89b4fa;font-weight:bold;text-decoration:none}
+.badge{color:#f9e2af;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>{{ incident.title }}</h1>
+<p>{{ incident.description }}</p>
+<p><strong>Severity:</strong> <span class="badge">{{ incident.severity }}</span></p>
+<p><strong>Reported by:</strong> {{ incident.reported_by }}</p>
+<p><strong>Reported at:</strong> {{ incident.reported_at }}</p>
+<p><a href="{% url 'incidents:home' %}">⬅ Back</a></p>
+</div>
+</body>
+</html>
